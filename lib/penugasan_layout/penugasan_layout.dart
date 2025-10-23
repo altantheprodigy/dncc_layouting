@@ -10,7 +10,6 @@ class PenugasanLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     final List<Map<String, dynamic>> menuList = [
       {
         'title': 'Nasi Goreng Spesial Khas Malang',
@@ -38,7 +37,6 @@ class PenugasanLayout extends StatelessWidget {
       },
     ];
 
-
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -59,18 +57,20 @@ class PenugasanLayout extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Hallo Altantheprodigy!!",
-                        style: mSemiBold.copyWith(color: textDark),
-                      ),
-                      Text(
-                        "Mau masak apa hari ini???",
-                        style: sRegular.copyWith(color: textBrown),
-                      ),
-                    ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Hallo Papaww!!",
+                          style: mSemiBold.copyWith(color: textDark),
+                        ),
+                        Text(
+                          "Ready to cook something delicious today?",
+                          style: xsRegular.copyWith(color: textBrown),
+                        ),
+                      ].withSpaceBetween(height: 5),
+                    ),
                   ),
                   Container(
                     decoration: BoxDecoration(
@@ -89,10 +89,10 @@ class PenugasanLayout extends StatelessWidget {
                 ],
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                padding: const EdgeInsets.symmetric(horizontal: 10.0),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -113,7 +113,7 @@ class PenugasanLayout extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         Image.asset(
-                          'assets/icons/Ramen.png',
+                          'assets/icons/ramen.png',
                           height: 50,
                           width: 50,
                           fit: BoxFit.cover,
@@ -148,7 +148,10 @@ class PenugasanLayout extends StatelessWidget {
                           width: 50,
                           fit: BoxFit.cover,
                         ),
-                        Text("Taco", style: xsRegular.copyWith(color: textBrown)),
+                        Text(
+                          "Taco",
+                          style: xsRegular.copyWith(color: textBrown),
+                        ),
                       ].withSpaceBetween(height: 7),
                     ),
                   ],
@@ -225,7 +228,7 @@ class PenugasanLayout extends StatelessWidget {
                         clipBehavior: Clip.none,
                         children: [
                           Container(
-                            width: 220,
+                            width: 200,
                             padding: const EdgeInsets.fromLTRB(20, 80, 20, 20),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(15),
@@ -237,26 +240,48 @@ class PenugasanLayout extends StatelessWidget {
                                 const SizedBox(height: 50),
                                 Text(
                                   item['title'],
-                                  style: smSemiBold.copyWith(color: textWhite),
+                                  style: sRegular.copyWith(color: textWhite),
                                 ),
                                 Row(
                                   children: List.generate(
                                     item['rating'],
-                                        (_) => const Icon(Icons.star, size: 20, color: Colors.yellow),
+                                    (_) => const Icon(
+                                      Icons.star,
+                                      size: 20,
+                                      color: Colors.yellow,
+                                    ),
                                   ),
                                 ),
                                 Row(
                                   children: [
                                     Row(
                                       children: [
-                                        Icon(Icons.timer_sharp, size: 15, color: textDark),
-                                        Text(item['time'], style: xsRegular.copyWith(color: textDark)),
+                                        Icon(
+                                          Icons.timer_sharp,
+                                          size: 15,
+                                          color: textDark,
+                                        ),
+                                        Text(
+                                          item['time'],
+                                          style: xsRegular.copyWith(
+                                            color: textDark,
+                                          ),
+                                        ),
                                       ].withSpaceBetween(width: 5),
                                     ),
                                     Row(
                                       children: [
-                                        Icon(Icons.restaurant_menu, size: 15, color: textDark),
-                                        Text(item['type'], style: xsRegular.copyWith(color: textDark)),
+                                        Icon(
+                                          Icons.restaurant_menu,
+                                          size: 15,
+                                          color: textDark,
+                                        ),
+                                        Text(
+                                          item['type'],
+                                          style: xsRegular.copyWith(
+                                            color: textDark,
+                                          ),
+                                        ),
                                       ].withSpaceBetween(width: 5),
                                     ),
                                   ].withSpaceBetween(width: 10),
@@ -278,7 +303,7 @@ class PenugasanLayout extends StatelessWidget {
                     );
                   },
                 ),
-              )
+              ),
             ].withSpaceBetween(height: 30),
           ),
         ),

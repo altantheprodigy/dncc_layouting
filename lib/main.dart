@@ -1,3 +1,4 @@
+import 'package:dncc2/authentication/signUp.dart';
 import 'package:dncc2/penugasan_layout/penugasan_layout.dart';
 import 'package:dncc2/pertemuan3/app_bar.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: PenugasanLayout(),
+      home: Signup(),
     );
   }
 }
